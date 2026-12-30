@@ -202,9 +202,9 @@ function OrderView({ orderId }) {
               <p className="track-private"><ShieldCheck size={18} aria-hidden="true" />File details are shown only on the device that uploaded it.</p>
             )}
             {!active && !done && order.status !== 'AWAITING_PAYMENT' && (
-              <Link to="/print" className="btn btn-lg" style={{ marginTop: 32 }}>Print another document <ArrowRight size={18} aria-hidden="true" /></Link>
+              <Link to="/print" onClick={studentOrders.clearCurrent} className="btn btn-lg" style={{ marginTop: 32 }}>Print another document <ArrowRight size={18} aria-hidden="true" /></Link>
             )}
-            {done && <Link to="/print" className="btn btn-ghost btn-lg" style={{ marginTop: 32 }}>Print another <ArrowRight size={18} aria-hidden="true" /></Link>}
+            {done && <Link to="/print" onClick={studentOrders.clearCurrent} className="btn btn-ghost btn-lg" style={{ marginTop: 32 }}>Print another <ArrowRight size={18} aria-hidden="true" /></Link>}
           </>
         )}
       </div>

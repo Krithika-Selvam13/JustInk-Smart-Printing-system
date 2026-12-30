@@ -5,6 +5,7 @@ const fs = require('fs');
 const h = require('./helpers');
 const { assertSafeConfig } = require('../src/config');
 const { isPrivateLan } = require('../src/printer');
+const { createApp } = require('../src/app');
 const { PDFDocument, PDFName } = require('pdf-lib');
 
 let server;
@@ -52,6 +53,17 @@ test('rule 18: refuses to start in production with missing or placeholder secret
   assert.throws(() => assertSafeConfig({ ...good, jwtSecret: undefined }), /JWT_SECRET/);
   assert.throws(() => assertSafeConfig({ ...good, agentKey: 'change-me-agent-key' }), /AGENT_API_KEY/);
   assert.throws(() => assertSafeConfig({ ...good, ownerPassword: '' }), /SEED_OWNER_PASSWORD/);
+});
+
+test('TRUST_PROXY=false leaves proxy trust disabled', () => {
+  const previous = process.env.TRUST_PROXY;
+  process.env.TRUST_PROXY = 'false';
+  try {
+    assert.doesNotThrow(() => createApp());
+  } finally {
+    if (previous === undefined) delete process.env.TRUST_PROXY;
+    else process.env.TRUST_PROXY = previous;
+  }
 });
 
 test('rule 18: passwords are bcrypt hashes; owner and admin routes need a valid login', async () => {

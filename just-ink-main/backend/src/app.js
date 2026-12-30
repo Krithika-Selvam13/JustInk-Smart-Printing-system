@@ -11,7 +11,10 @@ const limiter = (windowMinutes, limit, message) => rateLimit({
 
 function createApp() {
   const app = express();
-  if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY) || process.env.TRUST_PROXY);
+  const trustProxy = process.env.TRUST_PROXY?.trim();
+  if (trustProxy && trustProxy.toLowerCase() !== 'false') {
+    app.set('trust proxy', Number(trustProxy) || trustProxy);
+  }
   app.use(helmet());
   app.use(cors({ origin: config.frontendUrl.split(',').map((s) => s.trim()) }));
   app.use(express.json({ limit: '50kb' }));
